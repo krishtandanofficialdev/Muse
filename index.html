@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#ffffff"><title>Notion Workspace</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+
+    </head>
+    <body>
+
+        <div class="layout">
+            <aside class="sidebar" id="sidebar">
+            
+                <div class="workspace">
+                    <div class="logo">M</div>
+                    <div class="workspace-name"><b>Muse</b><small>Personal plan</small></div>
+                    <button class="plain" id="workspaceMenu">⌄</button>
+                </div>
+            
+                <div class="nav-main">
+                    <button class="nav-item" id="searchBtn"><span>⌕</span> Search <kbd>Ctrl K</kbd></button>
+                    <button class="nav-item" id="homeBtn"><span>⌂</span> Home</button>
+                    <button class="nav-item" id="updatesBtn"><span>◷</span> Updates</button>
+                </div>
+            
+                <div class="side-heading">WORKSPACE <button class="plain" id="newPageBtn" title="New page">＋</button></div>
+                <div class="page-tree" id="pageTree"></div>
+                <div class="side-heading favorites-heading">FAVORITES</div><div id="favorites"></div>
+
+                <div class="side-bottom">
+                    <button class="nav-item" id="trashBtn"><span>♲</span> Trash</button>
+                    <button class="nav-item" id="exportBtn"><span>⇩</span> Export workspace</button>
+                    <div class="user-row"><div class="avatar">K</div><div><b>Krish</b><small>Local workspace</small></div><button class="plain" id="settingsBtn">⚙</button></div>
+                </div>
+            </aside>
+            <main class="main">
+                <header class="topbar">
+                    <div class="crumbs">
+                        <button class="mobile-menu" id="mobileMenu">☰</button>
+                        <span>Krish's workspace</span><i>/</i><b id="crumb">Getting started</b>
+                    </div>
+                    <div class="top-actions">
+                        <span id="saveState">Saved</span>
+                        <button class="soft" id="favoriteBtn" title="Favorite page">☆</button>
+                        <button class="soft" id="shareBtn">Share</button>
+                        <button class="soft" id="pageMenuBtn">···</button>
+                    </div>
+                </header>
+            
+                <div class="page-area">
+                
+                    <div class="page-meta-top">
+                        <span id="visibility">🔒 Private</span>
+                        <span id="edited"></span>
+                    </div>
+                
+                    <div class="cover" id="cover"><button id="coverBtn">＋ Add cover</button></div>
+
+                    <div class="document">
+                        <div class="doc-icon" id="docIcon" title="Change icon">✳</div>
+                        <input class="doc-title" id="docTitle" value="Getting started" aria-label="Page title" maxlength="120">
+                        <div class="byline">Created by <b>Krish</b> <span>·</span> <span id="createdDate"></span></div>
+                        <div class="editor" id="editor"></div>
+                        <div class="add-block"><button id="addBlockBtn">＋ Add a block</button><span>Type <kbd>/</kbd> for commands · Changes save automatically</span></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog"></section></div>
+        <div class="slash-menu" id="slashMenu" hidden></div>
+        <div class="toast" id="toast"></div>
+
+        <input type="file" id="importFile" accept="application/json" hidden>
+
+        <script src="app.js"></script>
+
+    </body>
+</html>
